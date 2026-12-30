@@ -258,7 +258,7 @@ let studio;
 function setupDesign() {
   const f = $('#designForm'), b = C.builder, view = $('#view');
   let custom, price, shown = 0;
-  const load = import('/designer3d.js').then(m => m.createStudio(view)).catch(() => null);
+  const load = import('./designer3d.js').then(m => m.createStudio(view)).catch(() => null);
   const draw = () => {
     const kg = parseFloat(f.size.value);
     $$('[name=tiers]', f).forEach(t => t.disabled = kg < b.minSizeForTiers[t.value]);
