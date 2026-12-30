@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 860" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <linearGradient id="pane" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.96"/>
+      <stop offset="65%" stop-color="#fff6f2" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#fff2ef" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="52%" stop-color="#fff" stop-opacity="0.65"/>
+      <stop offset="92%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeY" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.25"/>
+      <stop offset="22%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="76%" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mX"><rect width="960" height="860" fill="url(#fadeX)"/></mask>
+    <mask id="mY"><rect width="960" height="860" fill="url(#fadeY)"/></mask>
+  </defs>
+  <g mask="url(#mX)">
+    <g mask="url(#mY)" filter="url(#soft)">
+      <g transform="translate(-40, 40) skewY(13)">
+        <rect x="0" y="0" width="760" height="720" fill="#c9858a" fill-opacity="0.24"/>
+        <rect x="18" y="24" width="210" height="195" rx="8" fill="url(#pane)"/>
+        <rect x="256" y="24" width="210" height="195" rx="8" fill="url(#pane)"/>
+        <rect x="494" y="24" width="195" height="195" rx="8" fill="url(#pane)"/>
+
+        <rect x="18" y="248" width="210" height="205" rx="8" fill="url(#pane)"/>
+        <rect x="256" y="248" width="210" height="205" rx="8" fill="url(#pane)"/>
+        <rect x="494" y="248" width="195" height="205" rx="8" fill="url(#pane)"/>
+
+        <rect x="18" y="482" width="210" height="205" rx="8" fill="url(#pane)"/>
+        <rect x="256" y="482" width="210" height="205" rx="8" fill="url(#pane)"/>
+        <rect x="494" y="482" width="195" height="205" rx="8" fill="url(#pane)"/>
+      </g>
+    </g>
+  </g>
+</svg>

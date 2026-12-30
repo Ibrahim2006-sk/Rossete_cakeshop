@@ -241,27 +241,27 @@ body:not(.loading) #loader{clip-path:circle(0 at 50% 40px);transition:clip-path 
 .btn.ghost{background-image:linear-gradient(110deg,transparent 35%,#f9c9d6 50%,transparent 65%),linear-gradient(#fffaf8,#fff3f1)}
 
 /* hero */
-.hero{min-height:max(100svh,720px);padding:118px 0 0;justify-content:space-between;gap:10px;background:radial-gradient(ellipse 75% 55% at 62% 28%,#fff9f7,transparent),linear-gradient(180deg,#fdf6f5 0,#f9dfde 44%,#edc2c4 74%,#e1aeb2 100%)}
-.hero:before{display:none}
-.window{position:absolute!important;inset:-70px auto auto -70px;width:62vw;height:112%;opacity:.62;background:repeating-linear-gradient(90deg,#fff9f2 0 74px,transparent 74px 96px),repeating-linear-gradient(0deg,transparent 0 128px,#d7979b 128px 150px);background-blend-mode:multiply;transform-origin:top left;filter:blur(11px);mask:linear-gradient(112deg,#000 14%,transparent 64%);rotate:-13deg;animation:sun 10s ease-in-out infinite alternate;pointer-events:none}
-@keyframes sun{to{opacity:.38;translate:32px 12px}}
+.hero{min-height:max(100svh,720px);padding:118px 0 0;justify-content:space-between;gap:10px;background:radial-gradient(ellipse 68% 72% at 16% 34%,rgba(255,252,248,.88),transparent 68%),radial-gradient(ellipse 56% 52% at 64% 24%,rgba(255,250,248,.76),transparent 68%),radial-gradient(ellipse 48% 58% at 90% 62%,rgba(205,134,142,.24),transparent 70%),linear-gradient(180deg,#fffbfb 0%,#fdf1f0 28%,#f6d5d5 56%,#eab8bb 82%,#dfa5a9 100%)}
+.hero:before{content:'';position:absolute;inset:auto 0 92px;height:140px;background:radial-gradient(ellipse 75% 80% at 32% 100%,rgba(255,246,242,.36),transparent 70%),linear-gradient(180deg,transparent,rgba(155,78,88,.14));pointer-events:none}
+.window{position:absolute!important;inset:-40px auto auto -40px;width:min(68vw,960px);height:105%;opacity:.88;background:url('/img/hero-window.svg') no-repeat top left/100% 100%;transform-origin:top left;animation:sun 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sun{to{opacity:.72;translate:18px 8px}}
 .hero h1{font-size:clamp(40px,6vw,72px)}
 .hero .script{font-size:1.12em;line-height:1.15}
 .hero .rule{margin:8px auto 10px}
 .hero p{margin-bottom:18px}
 .hero-text{position:relative;z-index:2}
-.scene{position:relative;padding-bottom:38px}
+.scene{position:relative;padding-bottom:54px}
 .lineup{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;margin:0;transition:transform .5s var(--ease)}
 .lineup>a{position:relative;width:min(19.4vw,246px,34vh);margin-inline:-.5vw;animation:rise 1.3s var(--ease) calc(.5s + var(--i)*.13s) backwards;transition:translate .45s var(--ease),scale .45s var(--ease);scale:1!important}
 .lineup>a:nth-child(3){width:min(23vw,286px,39vh)}
 .lineup>a:after{content:'';position:absolute;left:14%;right:14%;bottom:-2px;height:16px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(70,25,35,.32),rgba(70,25,35,.1) 55%,transparent 75%);filter:blur(4px);z-index:-1;transition:transform .45s var(--ease),opacity .45s var(--ease)}
 .lineup>a:hover{translate:0 -18px;scale:1.06!important;z-index:2}
 .lineup>a:hover:after{transform:scale(.82);opacity:.55}
-.lineup img{width:100%;height:auto;aspect-ratio:1;border-radius:0;filter:drop-shadow(0 12px 14px rgba(70,25,35,.2))}
+.lineup img{width:100%;height:auto;aspect-ratio:1;border-radius:0;filter:drop-shadow(0 14px 16px rgba(70,25,35,.22))}
 .lineup span{position:absolute;bottom:-6px;left:50%;translate:-50% 8px;opacity:0;white-space:nowrap;background:rgba(255,250,248,.96);border:1px solid var(--gold);border-radius:99px;padding:3px 14px;font-size:12.5px;box-shadow:0 8px 20px -8px rgba(70,25,35,.3);transition:.3s}
 .lineup a:hover span,.lineup a:focus-visible span{opacity:1;translate:-50% 0}
 @keyframes rise{from{opacity:0;translate:0 90px;filter:blur(12px)}}
-.table{position:absolute;inset:auto 0 0;height:94px;border-top:1px solid rgba(255,255,255,.85);background:radial-gradient(ellipse 65% 45% at 30% 25%,rgba(255,255,255,.82),transparent),radial-gradient(ellipse 50% 40% at 74% 35%,rgba(255,244,240,.65),transparent),linear-gradient(106deg,transparent 14%,rgba(195,165,165,.28) 14.7%,transparent 16%,transparent 37%,rgba(182,150,154,.32) 38.2%,transparent 39.5%,transparent 65%,rgba(190,158,162,.28) 66.2%,transparent 68%,transparent 83%,rgba(185,152,158,.24) 84%,transparent 86%),linear-gradient(74deg,transparent 24%,rgba(210,185,186,.25) 25%,transparent 26.5%,transparent 54%,rgba(204,175,178,.24) 55%,transparent 56.5%),linear-gradient(180deg,#f5ecea 0,#f9f1ef 55%,#fdf5f4 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 -22px 44px -18px rgba(135,55,70,.16)}
+.table{position:absolute;inset:auto 0 0;height:122px;border-top:1px solid rgba(255,255,255,.92);background:url('/img/hero-marble.svg') center top/cover no-repeat,linear-gradient(180deg,#f5ecea 0,#f9f1ef 55%,#fdf3f3 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 -24px 48px -18px rgba(135,55,70,.22)}
 .petal{z-index:1;background:linear-gradient(135deg,#f8a7bc,#e87898);box-shadow:0 2px 6px rgba(180,60,90,.18)}
 
 .eyebrow.left{justify-content:flex-start}.eyebrow.left:before{display:none}
@@ -463,6 +463,8 @@ footer .wrap{position:relative;z-index:1}
   .facts div+div,.four>div+div{border:0}
   .info,.two{grid-template-columns:minmax(0,1fr)}
   .hero{min-height:max(100svh,620px);padding-top:100px}
+  .scene{padding-bottom:36px}
+  .table{height:92px}
   .lineup>a:nth-child(1),.lineup>a:nth-child(5){display:none}
   .lineup>a{width:34vw}.lineup>a:nth-child(3){width:40vw}
   .quote{padding:54px 28px 30px}.arrow.l{left:-8px}.arrow.r{right:-8px}
