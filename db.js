@@ -1,13 +1,15 @@
 const { DatabaseSync } = require('node:sqlite');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 
-const dir = process.env.DATA_DIR || path.join(__dirname, 'data');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const dir = process.env.DATA_DIR || (isServerless ? path.join(os.tmpdir(), 'rosette-data') : path.join(__dirname, 'data'));
 fs.mkdirSync(path.join(dir, 'uploads'), { recursive: true });
 const db = new DatabaseSync(path.join(dir, 'shop.db'));
 
 db.exec(`
-PRAGMA journal_mode = WAL;
+PRAGMA journal_mode = ${isServerless ? 'DELETE' : 'WAL'};
 CREATE TABLE IF NOT EXISTS products(
   id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER, size TEXT,
   description TEXT, details TEXT, egg INTEGER DEFAULT 0, art TEXT, image TEXT, active INTEGER DEFAULT 1);

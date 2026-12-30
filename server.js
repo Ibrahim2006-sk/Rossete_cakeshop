@@ -27,7 +27,8 @@ const phone = v => {
   return p;
 };
 const limit = (req, bucket, max, mins = 10) => {
-  const key = req.socket.remoteAddress + bucket, now = Date.now();
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
+  const key = ip + bucket, now = Date.now();
   const list = (hits.get(key) || []).filter(t => now - t < mins * 60000);
   if (list.length >= max) throw new Bad('Too many attempts. Please try again in a few minutes.', 429);
   list.push(now); hits.set(key, list);
@@ -180,20 +181,20 @@ function serveFile(res, root, rel) {
   });
 }
 
-http.createServer(async (req, res) => {
+async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   try {
     const url = new URL(req.url, 'http://x');
     const p = decodeURIComponent(url.pathname);
     if (p.startsWith('/api/')) {
-      const handler = routes[`${req.method} ${p}`];
-      if (!handler) throw new Bad('Not found.', 404);
+      const route = routes[`${req.method} ${p}`];
+      if (!route) throw new Bad('Not found.', 404);
       if (p.startsWith('/api/admin/') && p !== '/api/admin/login') {
         const token = (req.headers.authorization || '').replace('Bearer ', '');
         if (!(sessions.get(token) > Date.now())) throw new Bad('Please log in again.', 401);
       }
-      const out = await handler(req);
+      const out = await route(req);
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       return res.end(JSON.stringify(out));
     }
@@ -205,7 +206,13 @@ http.createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(e instanceof Bad ? e.code : 500, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: e instanceof Bad ? e.message : 'Something went wrong. Please try again.' }));
   }
-}).listen(PORT, () => {
-  console.log(`\n  ${config.name} is running:  http://localhost:${PORT}\n  Admin panel:  http://localhost:${PORT}/admin`);
-  if (!process.env.ADMIN_PASSWORD) console.log(`  Admin password for this run:  ${PASSWORD}\n  (set ADMIN_PASSWORD to choose your own)\n`);
-});
+}
+
+if (require.main === module) {
+  http.createServer(handler).listen(PORT, () => {
+    console.log(`\n  ${config.name} is running:  http://localhost:${PORT}\n  Admin panel:  http://localhost:${PORT}/admin`);
+    if (!process.env.ADMIN_PASSWORD) console.log(`  Admin password for this run:  ${PASSWORD}\n  (set ADMIN_PASSWORD to choose your own)\n`);
+  });
+}
+
+module.exports = handler;
