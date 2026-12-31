@@ -403,10 +403,16 @@ footer .wrap{position:relative;z-index:1}
 .filters>div{display:flex;gap:10px;flex-wrap:wrap}
 
 .preview{position:sticky;top:90px}
-#view{width:100%;aspect-ratio:1;border-radius:20px;border:1px solid var(--line);background:radial-gradient(circle at 50% 42%,#fffaf7 0,#fae3e4 56%,#ecc0c4 100%);box-shadow:inset 0 0 42px rgba(155,70,90,.12);touch-action:pan-y;cursor:grab;overflow:hidden}
+#view{width:100%;aspect-ratio:1;border-radius:20px;border:1px solid var(--line);background:radial-gradient(ellipse 64% 58% at 34% 26%,rgba(255,250,247,.95) 0,rgba(252,232,235,.72) 48%,transparent 78%),radial-gradient(circle at 50% 48%,#fae2e6 0,#f2c8d0 58%,#dba1ad 100%);box-shadow:inset 0 0 64px rgba(135,54,72,.18),inset 0 1px 0 rgba(255,255,255,.85);touch-action:pan-y;cursor:grab;overflow:hidden}
 #view:active{cursor:grabbing}
 #view canvas{display:block;width:100%;height:100%}
 .hint{font-size:12px;color:var(--mute);margin-top:6px}
+.studio-controls{display:grid;gap:8px;margin:12px 0 6px;padding:12px;border-radius:16px;background:rgba(255,250,248,.75);border:1px solid var(--line)}
+.ctrl-row{display:flex;align-items:center;gap:10px}
+.ctrl-pill{flex:none;min-width:138px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;font-weight:500;text-align:left;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.ctrl-pill:hover{border-color:var(--gold)}
+.ctrl-pill.on{background:linear-gradient(180deg,var(--pink2),var(--pink));border-color:rgba(199,152,79,.75);color:#fff;box-shadow:0 6px 16px -6px rgba(214,39,104,.55)}
+.ctrl-range{flex:1;min-width:0;padding:0;border:0;background:transparent;accent-color:var(--pink);cursor:pointer;height:20px}
 .chips label span{transition:.25s var(--ease)}
 .chips label:hover span{translate:0 -2px}
 

@@ -243,7 +243,18 @@ function design() {
   const b = C.builder;
   const chips = (name, list, type = 'radio', checked = list[0], label = x => x) => `<div class="chips">${list.map(x => `<label><input type="${type}" name="${name}" value="${esc(x)}" ${x === checked ? 'checked' : ''}><span>${esc(label(x))}</span></label>`).join('')}</div>`;
   return banner('Design your cake', 'Choose your real cream texture, piping style and artisan decor, then drag to inspect in 3D.') + `
-  <section><div class="wrap split"><div class="panel preview"><div id="view"></div><p class="hint">↻ Drag to rotate</p><p class="price" id="price"></p><p id="summary"></p></div>
+  <section><div class="wrap split"><div class="panel preview"><div id="view"></div><p class="hint">↻ Drag to rotate</p>
+    <div class="studio-controls" aria-label="3D view controls">
+      <div class="ctrl-row">
+        <button type="button" class="ctrl-pill" id="explodeBtn" aria-pressed="false">✦ Exploded view</button>
+        <input type="range" class="ctrl-range" id="explodeRange" min="0" max="100" value="0" aria-label="Exploded view amount">
+      </div>
+      <div class="ctrl-row">
+        <button type="button" class="ctrl-pill on" id="dofBtn" aria-pressed="true">◉ Depth of field</button>
+        <input type="range" class="ctrl-range" id="dofRange" min="0" max="100" value="45" aria-label="Depth of field intensity">
+      </div>
+    </div>
+    <p class="price" id="price"></p><p id="summary"></p></div>
   <form class="panel" id="designForm" data-stagger>
     <fieldset><legend>Size</legend>${chips('size', Object.keys(b.sizes), 'radio', '1 kg')}</fieldset>
     <fieldset><legend>Flavour &amp; cream</legend>${chips('flavor', Object.keys(b.flavors))}</fieldset>
@@ -257,8 +268,25 @@ function design() {
 let studio;
 function setupDesign() {
   const f = $('#designForm'), b = C.builder, view = $('#view');
+  const explodeBtn = $('#explodeBtn'), explodeRange = $('#explodeRange');
+  const dofBtn = $('#dofBtn'), dofRange = $('#dofRange');
   let custom, price, shown = 0;
+  let explodeVal = 0, dofVal = 0.45;
   const load = import('./designer3d.js').then(m => m.createStudio(view)).catch(() => null);
+  const syncControls = () => {
+    explodeBtn.classList.toggle('on', explodeVal > 0.01);
+    explodeBtn.setAttribute('aria-pressed', explodeVal > 0.01);
+    explodeRange.value = Math.round(explodeVal * 100);
+    dofBtn.classList.toggle('on', dofVal > 0.01);
+    dofBtn.setAttribute('aria-pressed', dofVal > 0.01);
+    dofRange.value = Math.round(dofVal * 100);
+    studio?.setExplode(explodeVal);
+    studio?.setDof(dofVal);
+  };
+  explodeBtn.onclick = () => { explodeVal = explodeVal > 0.01 ? 0 : 1; syncControls(); };
+  explodeRange.oninput = () => { explodeVal = explodeRange.value / 100; syncControls(); };
+  dofBtn.onclick = () => { dofVal = dofVal > 0.01 ? 0 : 0.6; syncControls(); };
+  dofRange.oninput = () => { dofVal = dofRange.value / 100; syncControls(); };
   const draw = () => {
     const kg = parseFloat(f.size.value);
     $$('[name=tiers]', f).forEach(t => t.disabled = kg < b.minSizeForTiers[t.value]);
@@ -287,7 +315,7 @@ function setupDesign() {
     };
     load.then(s => {
       if (!view.isConnected) return s?.destroy();
-      if (s) { studio = s; s.update(spec); } else view.innerHTML = cakeArt(spec, 'Your custom cake');
+      if (s) { studio = s; s.setExplode(explodeVal); s.setDof(dofVal); s.update(spec); } else view.innerHTML = cakeArt(spec, 'Your custom cake');
     });
     const from = shown, start = performance.now(), el = $('#price');
     shown = price;
